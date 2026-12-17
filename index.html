@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failure Has a Footprint: Rethinking Sidewalk Robot Failure in Public Space</title>
+<meta name="description" content="HRI 2027 paper. Where a failed sidewalk robot comes to rest, what access remains around it, and how that access is restored: a framework of three capacities, examined with simulated failures, measured New York sidewalks, and city rules and municipal records.">
+<meta property="og:title" content="Failure Has a Footprint: Rethinking Sidewalk Robot Failure in Public Space">
+<meta property="og:description" content="HRI 2027. Robotic residual mobility, urban spatial affordance, and institutional restoration capability after a sidewalk robot fails.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://tantansir.github.io/failure-has-a-footprint/assets/img/teaser.png">
+<meta name="theme-color" content="#f5f1e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171512'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2.5' fill='none' stroke='%23b49ad0' stroke-width='2.4' stroke-dasharray='4 3'/%3E%3Crect x='12.5' y='12.5' width='7' height='7' rx='1.5' fill='%23f5f1e8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Failure Has a Footprint, top of page">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#171512"/><rect x="9" y="9" width="14" height="14" rx="2.5" fill="none" stroke="#b49ad0" stroke-width="2.4" stroke-dasharray="4 3"/><rect x="12.5" y="12.5" width="7" height="7" rx="1.5" fill="#f5f1e8"/></svg>
+      Failure Has a Footprint
+    </a>
+    <nav aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#framework">Framework</a>
+      <a href="#study1">Study 1</a>
+      <a href="#study2">Study 2</a>
+      <a href="#study3">Study 3</a>
+      <a href="#implications">Implications</a>
+      <a href="#cite">Cite</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+
+<!-- ================================================================ hero -->
+<section class="hero" style="padding-top:36px">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow reveal"><b>HRI 2027</b> &nbsp;·&nbsp; ACM/IEEE International Conference on Human-Robot Interaction</div>
+      <h1 class="reveal" style="--d:80ms">Failure Has a Footprint<em>Rethinking Sidewalk Robot Failure in Public Space</em></h1>
+      <p class="lead reveal" style="--d:160ms">A sidewalk robot that fails keeps occupying the sidewalk until it moves again or someone removes it. We study where a failed robot comes to rest, what access remains around it, and how that access is restored.</p>
+      <ul class="authors reveal" style="--d:240ms">
+        <li><a href="https://tantansir.github.io/">Kaizhen Tan</a><sup>1,2</sup></li>
+        <li>Tim Guangyu Wu<sup>1,2</sup></li>
+        <li>Diyu Zheng<sup>1,2,3</sup></li>
+        <li>ChengHe Guan<sup>2,4</sup></li>
+      </ul>
+      <p class="affil reveal" style="--d:280ms"><sup>1</sup>Robert F. Wagner Graduate School of Public Service, New York University<br><sup>2</sup>Shanghai Key Laboratory of Urban Design and Urban Science, NYU Shanghai<br><sup>3</sup>Wenzhou University<br><sup>4</sup>Division of Arts and Sciences, NYU Shanghai</p>
+      <div class="cta reveal" style="--d:340ms">
+        <a class="btn ghost" href="#cite">BibTeX</a>
+        <span class="doi">doi:10.1145/3833868.3874466</span>
+      </div>
+    </div>
+
+    <div class="stage reveal" style="--d:200ms">
+      <svg id="scene" role="application" aria-label="An isometric sidewalk with a curb ramp and a delivery robot. Drag the robot, or use the arrow keys and R to rotate it, to see the clear width it leaves and whether it stands on the curb ramp."></svg>
+      <noscript><img src="assets/img/teaser.png" alt="Figure 1 of the paper: four stopping positions that meet or violate the two criteria."></noscript>
+      <div class="readout" aria-live="polite">
+        <div>
+          <div class="cap">Residual clear width</div>
+          <div class="big" id="clear">1.55<small>m</small></div>
+        </div>
+        <div>
+          <div class="gauge" aria-hidden="true">
+            <div class="track"></div><div class="fill" id="gauge-fill"></div>
+            <div class="tick" id="tick-ada"><span class="before">ADA 0.915 m</span></div>
+            <div class="tick" id="tick-prowag"><span class="after">1.22 m PROWAG</span></div>
+          </div>
+        </div>
+        <div class="verdicts"><span id="chips" style="display:contents"></span><span class="fits" id="fits"></span></div>
+      </div>
+      <p class="hint">Drag the robot along and across the sidewalk, press R to turn it, or pick a case.</p>
+      <div class="presets" id="presets"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ overview -->
+<section class="glance" id="overview" style="padding-top:26px">
+  <div class="wrap">
+    <div class="tiles">
+      <div class="tile reveal">
+        <div class="k">Study 1 · simulated failures</div>
+        <div class="v"><span data-v="study1.policies.4.feature_conflict_b2"></span>%<i>vs</i><span data-v="study1.policies.5.feature_conflict_b2"></span>%</div>
+        <p>Stops that end on a curb ramp, entrance, or boarding area when the robot maximizes clear width, compared with an objective that also accounts for access features. Both use the same 2 m of movement and leave similar clear width.</p>
+      </div>
+      <div class="tile reveal" style="--d:90ms">
+        <div class="k">Study 2 · New York sidewalks</div>
+        <div class="v"><span data-v="study2.no_position"></span>%</div>
+        <p>of New York's sidewalk length lies on segments with no width-compliant stopping position for a 0.60 m robot. The nearest qualifying segment is often beyond local repositioning.</p>
+      </div>
+      <div class="tile reveal" style="--d:180ms">
+        <div class="k">Study 3 · rules and records</div>
+        <div class="v">30<small>min</small><i>vs</i><span data-v="study3.types.0.median_days"></span><small>days</small></div>
+        <p>Recent city rules set 30-minute limits on robot idling or malfunction response. Municipal reports that record the removal of an abandoned e-scooter take a median of 1.8 days to close.</p>
+      </div>
+    </div>
+
+    <div class="abstract">
+      <div class="eyebrow reveal" style="padding-top:8px">Abstract</div>
+      <div class="reveal" style="--d:80ms">
+        <p>As service robots enter public streets, their failures raise new challenges for the management of shared public space. A stopped sidewalk robot can increase spatial and social burdens by obstructing pedestrian access and disproportionately affecting disabled pedestrians who depend on continuous accessible routes. Prior HRI research has examined how robots communicate failure, seek help, and recover, yet the stopping positions of failed robots, their impacts on pedestrian accessibility, and the subsequent restoration of pedestrian access have received less attention.</p>
+        <p>We present a multi-scale analytical framework for public robot failure based on three complementary capacities: robotic residual mobility, urban spatial affordance, and institutional restoration capability. We examine these capacities through robot-level simulation, a spatial audit of sidewalk networks, and analysis of robot regulations and municipal obstruction records. Simulation results show that limited residual mobility can substantially improve pedestrian clearance. With a 2 m repositioning budget, maximizing clear width leaves similar pedestrian clearance to access-aware repositioning but obstructs accessibility features in 16.8% of stops, compared with 0.6%. The benefits of residual mobility are constrained by urban spatial affordance: 28.0% of New York's sidewalk length lies on segments with no width-compliant stopping position, with the nearest qualifying segments often beyond the reach of local repositioning. Recent city rules impose 30-minute limits on robot idling or malfunction response, while municipal records of other sidewalk obstructions show days-scale administrative closure and rarely establish when access was restored. Together, these findings show that safe failure handling depends on the broader robot–city–institution system, requiring coordination across onboard fallback strategies, urban deployment conditions, and institutional processes for restoring pedestrian access.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- =========================================================== framework -->
+<section id="framework">
+  <div class="wrap">
+    <div class="head">
+      <div class="idx reveal"><b>Framework</b>Definitions</div>
+      <div>
+        <h2 class="reveal">A failed robot leaves a terminal footprint, and three capacities decide what it costs pedestrians</h2>
+        <p class="reveal" style="--d:80ms">Models of failure handling in HRI describe how a failure is communicated, understood, and solved. The framework adds the question of when a failure counts as resolved for the people around the robot. For pedestrians, a failure ends when they can pass again.</p>
+      </div>
+    </div>
+
+    <div class="defs reveal">
+      <div class="def"><div class="sym">p = (x, y, θ)</div><h3>Terminal pose</h3><p>The position and orientation in which a robot comes to rest after any fallback movement.</p></div>
+      <div class="def"><div class="sym">F(p)</div><h3>Terminal footprint</h3><p>The ground area that the body covers in this pose.</p></div>
+      <div class="def"><div class="sym">T</div><h3>Dwell time</h3><p>The time the robot remains in this pose.</p></div>
+    </div>
+
+    <div class="cols" style="margin-top:84px">
+      <div class="c4">
+        <h3 class="reveal" style="font:400 26px/1.2 var(--serif);letter-spacing:-.01em">Two geometric criteria judge a terminal footprint</h3>
+        <p class="reveal" style="--d:60ms"><b style="color:var(--ink)">Width.</b> Residual clear width is the bottleneck width of the widest continuous passage that remains around the footprint. A pose is width-compliant when this width is at least 1.22 m, the minimum of a pedestrian access route in the US guidelines for the public right-of-way (PROWAG). The studies also report the 0.915 m minimum of the 2010 ADA Standards.</p>
+        <p class="reveal" style="--d:120ms"><b style="color:var(--ink)">Features.</b> A feature conflict occurs when the footprint overlaps a curb ramp, its tactile warning surface or crossing approach, the apron of a building entrance, or a bus boarding area.</p>
+        <p class="reveal" style="--d:180ms">A pose is compliant when it has neither conflict. The four scenes show the same sidewalk, curb ramp, and robot.</p>
+        <p class="note reveal" style="--d:220ms"><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#b49ad0;vertical-align:-1px;margin-right:6px"></span>curb ramp &nbsp; <span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#d9b53c;vertical-align:-1px;margin-right:6px"></span>tactile warning surface</p>
+      </div>
+      <div class="c8">
+        <div class="grid2">
+          <div class="axis-lab reveal">Clear of access features</div>
+          <div class="axis-lab reveal">On an access feature</div>
+          <div class="cell reveal"><span class="tag"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Meets both criteria</span><svg class="scene" data-pose="0" role="img" aria-label="The robot stops near the curb, away from the ramp, and leaves a wide passage."></svg></div>
+          <div class="cell reveal" style="--d:80ms"><span class="tag bad"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>Feature conflict</span><svg class="scene" data-pose="1" role="img" aria-label="The robot leaves a wide passage but stands on the curb ramp."></svg></div>
+          <div class="cell reveal"><span class="tag bad"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>Width conflict</span><svg class="scene" data-pose="2" role="img" aria-label="The robot stops away from the ramp, further into the sidewalk, and leaves too little width."></svg></div>
+          <div class="cell reveal" style="--d:80ms"><span class="tag bad"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>Width and feature conflict</span><svg class="scene" data-pose="3" role="img" aria-label="The robot stands on the curb ramp and leaves too little width."></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:96px">
+      <h3 class="reveal" style="font:400 26px/1.2 var(--serif);letter-spacing:-.01em;margin-bottom:26px">Three capacities come into play one after another as a failure unfolds</h3>
+      <div class="caps">
+        <div class="cap-card reveal"><div class="who">The robot</div><h3>Robotic residual mobility</h3><p>The movement that a robot can still perform after a failure. We express it as a repositioning budget <i>B</i>, a distance-equivalent allowance in meters.</p><div class="study"><b>Study 1</b> &nbsp;10,000 simulated failures</div></div>
+        <div class="cap-card reveal" style="--d:90ms"><div class="who">The street</div><h3>Urban spatial affordance</h3><p>The space that a street offers for a stopped robot to leave pedestrians an accessible route.</p><div class="study"><b>Study 2</b> &nbsp;17,136 km of New York sidewalk</div></div>
+        <div class="cap-card reveal" style="--d:180ms"><div class="who">Operators and agencies</div><h3>Institutional restoration capability</h3><p>The ability of operators and public agencies to clear the robot and to establish that access has returned.</p><div class="study"><b>Study 3</b> &nbsp;rules of five jurisdictions, 79,303 municipal reports</div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:84px">
+      <h3 class="reveal" style="font:400 26px/1.2 var(--serif);letter-spacing:-.01em;margin-bottom:10px">The framework classifies a failure by the capacity that limits it</h3>
+      <p class="reveal" style="max-width:46em;margin-bottom:26px">Let <i>C</i> be the set of compliant poses on the block where the robot fails, and <i>R<sub>B</sub></i> the set of poses that it can reach with budget <i>B</i>. Each class points to a different remedy.</p>
+      <div class="classes">
+        <div class="class reveal">
+          <svg viewBox="0 0 300 96" aria-hidden="true"><rect x="6" y="22" width="288" height="52" rx="6" fill="#eae4d7" stroke="#c4bcae"/><rect x="112" y="28" width="30" height="20" rx="4" fill="#2f7a52" fill-opacity=".22" stroke="#2f7a52" stroke-width="1.5"/><circle cx="92" cy="50" r="42" fill="none" stroke="#5b3f96" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="80" y="40" width="24" height="20" rx="3.5" fill="#fff" stroke="#6e675c" stroke-width="1.5"/></svg>
+          <h3><i style="background:#3f9a72"></i>Robot-resolvable</h3><p>A compliant pose lies within reach. The remedy is a stopping objective that finds it.</p>
+        </div>
+        <div class="class reveal" style="--d:90ms">
+          <svg viewBox="0 0 300 96" aria-hidden="true"><rect x="6" y="22" width="288" height="52" rx="6" fill="#eae4d7" stroke="#c4bcae"/><rect x="226" y="30" width="34" height="22" rx="4" fill="#2f7a52" fill-opacity=".22" stroke="#2f7a52" stroke-width="1.5"/><circle cx="92" cy="50" r="42" fill="none" stroke="#5b3f96" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="150" y="26" width="46" height="26" rx="3" fill="#bcb5a7"/><rect x="80" y="40" width="24" height="20" rx="3.5" fill="#fff" stroke="#6e675c" stroke-width="1.5"/></svg>
+          <h3><i style="background:#d39a2f"></i>Reach-limited</h3><p>Compliant poses exist on the block, but none lies within reach. The remedy is more movement or outside help.</p>
+        </div>
+        <div class="class reveal" style="--d:180ms">
+          <svg viewBox="0 0 300 96" aria-hidden="true"><rect x="6" y="34" width="288" height="28" rx="5" fill="#eae4d7" stroke="#c4bcae"/><circle cx="92" cy="48" r="42" fill="none" stroke="#5b3f96" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="80" y="38" width="24" height="20" rx="3.5" fill="#fff" stroke="#6e675c" stroke-width="1.5"/></svg>
+          <h3><i style="background:#8f4a2f"></i>Street-limited</h3><p>No compliant pose exists on the block. The remedy is another route or faster retrieval.</p>
+        </div>
+      </div>
+      <p class="note reveal" style="margin-top:14px">Schematic plan views. The dashed circle marks the reach of budget <i>B</i>, and the green patch a compliant pose.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================= study 1 -->
+<section id="study1">
+  <div class="wrap">
+    <div class="head">
+      <div class="idx reveal"><b>Study 1</b>Robotic residual mobility</div>
+      <div>
+        <h2 class="reveal">A few meters of movement remove most width conflicts, and the stopping objective decides where the robot ends</h2>
+        <p class="reveal" style="--d:80ms">We simulate 25 failures in each of 400 sidewalk corridors of 80 m, 10,000 in all, with widths drawn from measured New York segments. Each failure is evaluated under six stopping policies with repositioning budgets of 1, 2, 3, and 5 m. The failures are simulated, and the budgets are scenarios.</p>
+      </div>
+    </div>
+
+    <div class="cols">
+      <figure class="fig c7 reveal" style="margin:0">
+        <header><h4>Failures leaving less than 1.22 m of clear width</h4><p class="sub">Share of the 10,000 simulated failures, by repositioning budget. Without movement, every policy stops in place.</p></header>
+        <div id="chart-budget"></div>
+      </figure>
+      <div class="c5" style="display:grid;gap:26px;align-content:start">
+        <div class="finding reveal"><div class="n"><span data-v="study1.policies.0.width_conflict.0"></span>%<i>→</i><span data-v="study1.policies.5.width_conflict.2"></span>%</div><p>Stopping in place leaves less than 1.22 m in 65.2% of failures. With a 2 m budget, access-aware repositioning lowers this share to 23.8%. Most of the gain comes from the first meter, which brings it to <span data-v="study1.policies.5.width_conflict.1"></span>%.</p></div>
+        <div class="finding reveal" style="--d:80ms"><div class="n"><span data-v="study1.policies.4.clear_width_b2.2" data-d="2"></span><small>m</small><i>and</i><span data-v="study1.policies.5.clear_width_b2.2" data-d="2"></span><small>m</small></div><p>Maximize width and access-aware leave similar clearance at the median. They differ in where the robot comes to stand: maximize width ends on an access feature in 16.8% of cases, mostly at a building entrance, and access-aware in 0.6%.</p></div>
+        <div class="finding reveal" style="--d:160ms"><div class="n"><span data-v="study1.policies.5.meets_both_b2"></span>%</div><p>of access-aware stops meet both criteria, compared with <span data-v="study1.policies.4.meets_both_b2"></span>% for maximize width and <span data-v="study1.policies.0.meets_both_b2"></span>% for stopping in place.</p></div>
+      </div>
+
+      <figure class="fig c6 reveal" style="margin:0">
+        <header><h4>Outcomes by stopping policy at <i>B</i> = 2 m</h4></header>
+        <div id="chart-policies"></div>
+      </figure>
+      <figure class="fig c6 reveal" style="margin:0;--d:90ms">
+        <header><h4>What limits each failure</h4><p class="sub">A larger budget reduces only the reach-limited share. For reach-limited failures at <i>B</i> = 2 m, the nearest compliant pose is at a median cost of <span data-v="study1.nearest_cost_reach_limited_b2"></span> m.</p></header>
+        <div id="chart-limit"></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= study 2 -->
+<section id="study2" class="night">
+  <div class="wrap">
+    <div class="head">
+      <div class="idx reveal"><b>Study 2</b>Urban spatial affordance</div>
+      <div>
+        <h2 class="reveal">On many streets, the width for a compliant stop is not there</h2>
+        <p class="reveal" style="--d:80ms">We audit <span data-v="study2.segments" data-sep="1"></span> New York sidewalk segments with recorded widths, street trees, and eight municipal furniture inventories. A 0.60 m robot fits at a position when the sidewalk leaves 1.22 m beside it after a frontage allowance and the objects recorded there.</p>
+      </div>
+    </div>
+
+    <div class="cols">
+      <figure class="fig c7 reveal" style="margin:0">
+        <header><h4>Where New York lacks stopping positions</h4></header>
+        <div class="mapbox" id="map"></div>
+        <div class="scale"><span>0%</span><span class="ramp" aria-hidden="true"></span><span>100%</span><span class="what">share of sidewalk length with no width-compliant position, in cells of about 400 m</span></div>
+      </figure>
+      <div class="c5" style="align-self:center">
+        <div class="hero-num reveal"><span data-v="study2.no_position"></span><small>%</small></div>
+        <p class="lead2 reveal" style="--d:80ms">of New York's sidewalk length, <span data-v="study2.no_position_km" data-sep="1"></span> km, lies on segments with no width-compliant position. Qualifying positions make up <span data-v="study2.coverage"></span>% of the length.</p>
+        <div class="reveal" style="--d:160ms;margin-top:34px" id="s2-bars"></div>
+      </div>
+
+      <figure class="fig c7 reveal" style="margin:0">
+        <header><h4>Position coverage by robot width</h4><p class="sub">Share of New York sidewalk length made up of qualifying positions, for four clear-width thresholds.</p></header>
+        <div id="chart-coverage"></div>
+      </figure>
+      <div class="c5" style="display:grid;gap:26px;align-content:start">
+        <div class="finding reveal"><div class="n">ρ = <span data-v="study2.robotability.rho" data-d="2"></span></div><p>The <a href="https://robotability.cornell.edu/" target="_blank" rel="noopener">Robotability Score</a> shows little association with stopping space, although sidewalk width is one of its indicators. Even within the fifth of sidewalk length that scores highest, <span data-v="study2.robotability.top_fifth_no_position"></span>% has no width-compliant position.</p></div>
+        <div class="finding reveal" style="--d:80ms"><div class="n">29<i>to</i>52<small>m</small></div><p>Median distance from a position without stopping space to a qualifying segment, depending on the width allowance. Raising the budget from 0 to 2 m brings only a further 0.8 to 1.2% of sidewalk length within reach.</p></div>
+        <div class="finding reveal" style="--d:160ms"><div class="n"><span data-v="study2.seattle_step.at_060"></span>%<i>→</i><span data-v="study2.seattle_step.at_061"></span>%</div><p>Seattle's share without a position under the width-only screen when the robot widens from 0.60 to 0.61 m, because about half of its sidewalk length is recorded at 6 ft. A body width that suits one city can leave little stopping space in another.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= study 3 -->
+<section id="study3">
+  <div class="wrap">
+    <div class="head">
+      <div class="idx reveal"><b>Study 3</b>Institutional restoration capability</div>
+      <div>
+        <h2 class="reveal">City rules set 30-minute limits, and public records rarely show when access returned</h2>
+        <p class="reveal" style="--d:80ms">We reviewed the rules of five US jurisdictions and analyzed <span data-v="study3.reports" data-sep="1"></span> New York 311 reports from January 2023 to July 2026 on abandoned e-scooters, abandoned bicycles, and other sidewalk obstructions. The reports concern other objects, which show how a city handles and records an obstruction.</p>
+      </div>
+    </div>
+
+    <div class="cols">
+      <figure class="fig c7 reveal" style="margin:0">
+        <header><h4>Closure time of reports that record a removal</h4></header>
+        <div id="chart-cdf"></div>
+      </figure>
+      <div class="c5" style="display:grid;gap:26px;align-content:start">
+        <div class="finding reveal"><div class="n"><span data-v="study3.types.0.median_days"></span><small>days</small></div><p>Median time from report to administrative closure for e-scooters, 1.9 days for other obstructions, and 6.0 days for bicycles. None of the <span data-v="study3.types.0.removed_timed" data-sep="1"></span> e-scooter reports that record a removal was closed within 30 minutes.</p></div>
+        <div class="finding reveal" style="--d:80ms"><div class="n"><span data-v="study3.removed_all"></span>%</div><p>of all reports record a removal. Among e-scooter reports, 35.3% do, and 46.2% state that the condition was not found. The object may have been moved in the meantime or may never have blocked the route, and the text does not distinguish the two.</p></div>
+        <figure class="fig reveal" style="margin:0;--d:160ms">
+          <header><h4>Recorded outcome of all reports</h4></header>
+          <div id="chart-outcomes"></div>
+        </figure>
+      </div>
+
+      <figure class="fig c12 reveal" style="margin:0">
+        <header><h4>Sidewalk robot rules in five US jurisdictions</h4><p class="sub">Two recent city measures set limits of 30 minutes. None of the five sources requires a record of when pedestrian access was restored.</p></header>
+        <div class="tablewrap">
+          <table class="rules" id="rules">
+            <thead><tr><th scope="col">Jurisdiction</th><th scope="col">Failure handling and stopping</th><th scope="col">Pedestrian access requirements</th><th scope="col">Reporting requirements</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ======================================================== implications -->
+<section id="implications">
+  <div class="wrap">
+    <div class="head">
+      <div class="idx reveal"><b>Implications</b>Before deployment</div>
+      <div>
+        <h2 class="reveal">Three questions that designers, operators, and permit offices can ask before a robot is deployed</h2>
+      </div>
+    </div>
+    <div class="questions">
+      <div class="q reveal"><div class="who">Stopping objective</div><h3>Does the stopping objective account for the people who need to pass?</h3><p>An objective that also named access features did best, as long as the robot knew where these features were. They should be part of the stored map, since a failure can remove the means to detect them. Path planning could also consider how much access an unexpected stop along the route would leave.</p></div>
+      <div class="q reveal" style="--d:90ms"><div class="who">Route screening</div><h3>Does each segment of the route offer a position to stop?</h3><p>Operators and permit offices can screen routes for stopping space as well as for navigation. The width condition needs only recorded widths and can serve as a first screen. Flagged segments need inspection on site.</p></div>
+      <div class="q reveal" style="--d:180ms"><div class="who">Operator records</div><h3>Who restores access when the robot cannot, and how is it documented?</h3><p>Records should separate notification, restoration of pedestrian access, and final retrieval. Access can return as soon as someone moves the robot aside, so a limit such as 30 minutes should state which of these events it refers to.</p></div>
+    </div>
+    <div class="limits">
+      <div class="eyebrow reveal" style="padding-top:8px">Scope</div>
+      <p class="reveal" style="--d:80ms">The criteria identify stopping positions that fall short of published accessibility benchmarks. Meeting them does not establish that a position works for a particular person. Study 1 uses simulated corridors, Study 2 relies on recorded widths and nominal object sizes, and Study 3 covers objects other than robots in one city. None of the studies involved sidewalk users.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ================================================================ cite -->
+<section id="cite" class="cite">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:36px">
+      <div class="idx reveal"><b>Citation</b>BibTeX</div>
+      <div><h2 class="reveal">Cite this work</h2></div>
+    </div>
+    <div class="abstract" style="margin-top:0">
+      <div></div>
+      <div class="reveal">
+        <div class="bib"><button class="copy" id="copy" type="button">Copy</button><span id="bibtex">@inproceedings{tan2027failure,
+  author    = {Tan, Kaizhen and Wu, Tim Guangyu and Zheng, Diyu and Guan, ChengHe},
+  title     = {Failure Has a Footprint: Rethinking Sidewalk Robot Failure in Public Space},
+  booktitle = {Proceedings of the 2027 ACM/IEEE International Conference on
+               Human-Robot Interaction},
+  series    = {HRI '27},
+  year      = {2027},
+  location  = {Santa Clara, CA, USA},
+  publisher = {ACM},
+  address   = {New York, NY, USA},
+  doi       = {10.1145/3833868.3874466}
+}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Kaizhen Tan, Tim Guangyu Wu, Diyu Zheng, ChengHe Guan · New York University, NYU Shanghai, Wenzhou University</span>
+    <span>The paper is licensed under CC BY 4.0. Charts on this page use the same results as the paper.</span>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
