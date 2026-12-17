@@ -336,8 +336,6 @@ table.rules mark { background: linear-gradient(transparent 62%, rgba(217, 181, 6
 .bib .copy { position: absolute; right: 16px; top: 16px; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid #4a443a;
   background: transparent; color: #e9e2d4; font: 500 12px/1 var(--sans); cursor: pointer; transition: all .25s; }
 .bib .copy:hover { background: #e9e2d4; color: var(--ink); }
-footer { padding: 34px 0 60px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--muted); }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 40px; justify-content: space-between; }
 
 /* tooltip */
 .tip { position: fixed; z-index: 200; left: 0; top: 0; pointer-events: none; opacity: 0; transform: translate(-999px, -999px);
