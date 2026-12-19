@@ -197,6 +197,12 @@ p { margin: 0 0 1em; }
 .abstract p { font: 380 18.5px/1.62 var(--serif); color: var(--body); max-width: 44em; margin: 0; }
 .abstract p + p { margin-top: 1em; }
 
+/* video summary */
+#video { scroll-margin-top: 92px; }
+.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hair), var(--shadow); }
+.abstract p.vnote { font: 400 14px/1.6 var(--sans); color: var(--muted); max-width: none; margin-top: 14px; }
+
 /* figure cards */
 .fig { position: relative; padding: 28px 30px 24px; border-radius: var(--radius); background: var(--surface);
   border: 1px solid var(--hair); box-shadow: var(--shadow); }
