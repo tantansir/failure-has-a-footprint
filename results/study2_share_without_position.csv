@@ -1,0 +1,13 @@
+grouping,name,length_without_position_pct
+pedestrian-demand grade,Global,4.9
+pedestrian-demand grade,Regional,9.7
+pedestrian-demand grade,Neighborhood,13.9
+pedestrian-demand grade,Community,21.9
+pedestrian-demand grade,Baseline,34.0
+area,Upper East Side,4.5
+area,Midtown Manhattan,6.0
+area,Downtown Brooklyn,14.1
+area,Staten Island (res.),51.6
+"city, width-only screen",New York,17.5
+"city, width-only screen",Seattle,41.9
+"city, width-only screen",Nashville,78.6

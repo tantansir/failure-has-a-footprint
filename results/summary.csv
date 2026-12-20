@@ -1,0 +1,25 @@
+study,quantity,value,unit
+1,Simulated failures,10000,count
+1,Sidewalk corridors,400,count
+1,"Failures leaving less than 1.22 m of clear width, stop in place",65.2,%
+1,"Failures leaving less than 1.22 m of clear width, access-aware with 2 m of movement",23.8,%
+1,"Stops on an access feature with 2 m of movement, maximize width",16.8,%
+1,"Stops on an access feature with 2 m of movement, access-aware",0.6,%
+1,Robot-resolvable failures with 2 m of movement,75.9,%
+1,Reach-limited failures with 2 m of movement,14.3,%
+1,Street-limited failures,9.8,%
+1,Median cost of the nearest compliant pose for reach-limited failures with 2 m of movement,4.3,m
+1,"Width conflicts created by the stop at passages at least 1.22 m wide, stop in place",44.8,%
+1,"Width conflicts created by the stop at passages at least 1.22 m wide, access-aware with 2 m of movement",11.3,%
+2,New York sidewalk segments,456286,count
+2,New York sidewalk length,17136,km
+2,Sidewalk length on segments with no width-compliant position,28.0,%
+2,Sidewalk length on segments with no width-compliant position,4804,km
+2,Sidewalk length that consists of qualifying positions,65.3,%
+2,"Seattle sidewalk length without a position for a 0.60 m robot, width-only screen",41.9,%
+2,"Seattle sidewalk length without a position for a 0.61 m robot, width-only screen",91.5,%
+2,Rank correlation between the Robotability Score of a segment and its share of qualifying positions,-0.06,Spearman rho
+2,Length with no width-compliant position within the fifth of sidewalk length that scores highest,24.8,%
+3,"New York 311 reports on other sidewalk obstructions, January 2023 to July 2026",79303,count
+3,Reports that record a removal,8.8,%
+3,E-scooter reports stating that the condition was not found that were closed more than a day after reporting,62.4,%

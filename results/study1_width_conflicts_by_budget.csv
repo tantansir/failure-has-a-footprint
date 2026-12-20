@@ -1,0 +1,31 @@
+policy,budget_m,failures_below_1.22_m_pct,failures_below_0.915_m_pct
+Stop in place,0,65.2,48.1
+Stop in place,1,65.2,48.1
+Stop in place,2,65.2,48.1
+Stop in place,3,65.2,48.1
+Stop in place,5,65.2,48.1
+Pull over to curb,0,65.2,48.1
+Pull over to curb,1,39.8,29.8
+Pull over to curb,2,39.6,29.8
+Pull over to curb,3,39.6,29.8
+Pull over to curb,5,39.6,29.8
+Pull over to building,0,65.2,48.1
+Pull over to building,1,41.0,30.4
+Pull over to building,2,39.4,29.9
+Pull over to building,3,39.4,29.9
+Pull over to building,5,39.4,29.9
+Minimize delay,0,65.2,48.1
+Minimize delay,1,36.0,29.5
+Minimize delay,2,32.2,27.0
+Minimize delay,3,31.1,26.6
+Minimize delay,5,31.5,27.7
+Maximize width,0,65.2,48.1
+Maximize width,1,29.4,20.0
+Maximize width,2,22.6,14.1
+Maximize width,3,19.1,11.3
+Maximize width,5,16.8,9.6
+Access-aware,0,65.2,48.1
+Access-aware,1,30.7,21.1
+Access-aware,2,23.8,15.2
+Access-aware,3,19.7,11.9
+Access-aware,5,17.3,9.9

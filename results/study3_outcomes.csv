@@ -1,0 +1,4 @@
+report_type,reports,recorded_as_removed_pct,not_found_or_not_actionable_pct,other_outcomes_pct,removal_reports_with_closure_time,median_days_to_closure,closed_within_30_minutes
+Abandoned e-scooters,1738,35.3,46.2,18.5,613,1.8,0
+Abandoned bicycles,8020,12.2,71.6,16.2,979,6.0,0
+Other obstructions,69545,7.7,68.4,23.9,5345,1.9,6

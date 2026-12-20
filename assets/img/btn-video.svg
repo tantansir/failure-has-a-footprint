@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="175" height="40" viewBox="0 0 175 40" role="img" aria-label="Watch the video">
+  <title>Watch the video</title>
+  <rect x="0.5" y="0.5" width="174" height="39" rx="19.5" fill="#3d3931" stroke="#ffffff" stroke-opacity="0.22"/>
+  <g transform="translate(20 12)"><path d="M4.6 2.9v10.2L12.9 8z" fill="#fff"/></g>
+  <text x="45" y="25" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" textLength="108" lengthAdjust="spacingAndGlyphs">Watch the video</text>
+</svg>
