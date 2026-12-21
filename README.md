@@ -23,6 +23,8 @@
 <p align="center">
   <a href="https://tantansir.github.io/failure-has-a-footprint/"><img src="assets/img/btn-page.svg" height="36" alt="Project page"></a>
   &nbsp;
+  <a href="https://arxiv.org/abs/2612.29962"><img src="assets/img/btn-arxiv.svg" height="36" alt="Paper on arXiv"></a>
+  &nbsp;
   <a href="https://tantansir.github.io/failure-has-a-footprint/#video"><img src="assets/img/btn-video.svg" height="36" alt="Watch the video"></a>
   &nbsp;
   <a href="#results"><img src="assets/img/btn-results.svg" height="36" alt="Results"></a>
